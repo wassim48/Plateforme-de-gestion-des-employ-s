@@ -1,0 +1,36 @@
+
+
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import models.Demande;
+
+
+import java.io.IOException;
+import java.util.List;
+
+import DAO.DemandeDAO;
+
+@WebServlet("/listerDemandeServlet")
+public class listerDemandeServlet extends HttpServlet {
+    private static final long serialVersionUID = 1L;
+
+    public listerDemandeServlet() {
+        super();
+    }
+
+    protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+        List<Demande> dm = DemandeDAO.listerDemande();
+        
+        System.out.println("Demandes récupérées : " + dm.size());
+
+        request.setAttribute("demandes", dm);
+        request.getRequestDispatcher("ListerDemande.jsp").forward(request, response);
+    }
+
+    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+        doGet(request, response);
+    }
+}
