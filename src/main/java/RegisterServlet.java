@@ -46,9 +46,10 @@ public class RegisterServlet extends HttpServlet {
         utilisateur.setDate_Naissance(dateNaissance);
         utilisateur.setMot_de_passe(motDePasse);
         
-	    if (!motDePasse.equals(confirmationMotDePasse)) {
+	    if (motDePasse == null || motDePasse.isBlank() || !motDePasse.equals(confirmationMotDePasse)) {
 	    	request.setAttribute("Error", "Les mots de passe sont différent!");
 	        request.getRequestDispatcher("Register.jsp").forward(request, response);
+            return;
 	    }
 
         boolean isRegistered = UtlisateurDAO.RegisterUtilisateur(utilisateur);
